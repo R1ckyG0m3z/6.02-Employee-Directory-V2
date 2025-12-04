@@ -13,3 +13,21 @@ const employees = [
 
 /* WARNING: this must remain the default export in order for the tests to work! */
 export default employees;
+
+//add a new employee Function
+export function addEmployee(name) {
+  const employee = { id: employees.length + 1, name };
+  employees.push(employee);
+  return employee;
+}
+
+//get random employee Function
+export function getRandomEmployee() {
+  const randomIndex = Math.floor(Math.random() * employees.length);
+  return employees[randomIndex];
+}
+
+//get employee by id Function
+export function getEmployeeById(id) {
+  return employees.find((e) => e.id === id);
+}
